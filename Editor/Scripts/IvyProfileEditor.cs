@@ -147,6 +147,9 @@ namespace Hedera {
                     EditorGUILayout.HelpBox("No leaves when Leaf Density is 0%", MessageType.Warning);
                 }
 
+                content = new GUIContent("Leaf Offset", "The offset distance between leaves and branch mesh.\n(defult: 0.05)");
+                ivyProfile.leafOffset = EditorGUILayout.Slider(content, ivyProfile.leafOffset, 0, 0.1f);
+
                 content = new GUIContent("Vertex Colors", "Randomize leaf mesh's vertex colors, based on a gradient. Make sure your leaf material's shader supports vertex colors, and the default Hedera foliage shader supports vertex colors. If disabled then no vertex colors will be generated, which saves memory.\n(default: true)");
                 ivyProfile.useVertexColors = EditorGUILayout.Toggle(content, ivyProfile.useVertexColors );
                 if ( ivyProfile.useVertexColors ) {

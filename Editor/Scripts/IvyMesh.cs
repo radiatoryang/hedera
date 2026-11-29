@@ -430,7 +430,7 @@ namespace Hedera
                             Vector3 up = (newLeafPos - previousNode.p).normalized;
                             Vector3 right = Vector3.Cross( up, node.c );
                             // Vector3 center = newLeafPos - node.c.normalized * 0.05f + (up * Random.Range(-1f, 1f) + right * Random.Range(-1f, 1f) ) * randomSpreadHack * p.ivyLeafSize;
-                            Vector3 center = newLeafPos - node.c.normalized * 0.05f;
+                            Vector3 center = newLeafPos - node.c.normalized * p.leafOffset;
 
                             //size of leaf
                             float sizeWeight = 1.5f - ( Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI)) * 0.5f + 0.5f);

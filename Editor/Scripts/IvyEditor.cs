@@ -177,7 +177,7 @@ namespace Hedera
 
             if (Physics.Raycast(ray.origin, ray.direction, out hit, Mathf.Infinity, ivyBehavior.profileAsset.ivyProfile.collisionMask, QueryTriggerInteraction.Ignore)) 
             {
-                mousePos = hit.point + hit.normal * 0.05f;
+                mousePos = hit.point + hit.normal * ivyBehavior.brushSurfaceOffset;
                 mouseNormal = hit.normal;
                 // mouseRot = Quaternion.FromToRotation(Vector3.up, hit.normal);
                 Handles.color = Color.blue;
@@ -447,6 +447,8 @@ namespace Hedera
             EditorGUILayout.Space();
             content = new GUIContent("Debug Color", "When ivy doesn't have a mesh, Hedera will visualize the ivy structure as a debug wireframe with this color in the Scene view.");
             ivyBehavior.debugColor = EditorGUILayout.ColorField( content, ivyBehavior.debugColor );
+            content = new GUIContent("Brush Surface Offset", "Offset distance between Ivy Painting Brush and the surface. Multiplied by surface normal.\n(default: 0.05)");
+            ivyBehavior.brushSurfaceOffset = EditorGUILayout.Slider(content, ivyBehavior.brushSurfaceOffset, 0, 0.1f);
             EditorGUILayout.Space();
 
             // was getting GUI errors doing OBJ export inline, so let's do it outside of the for() loop

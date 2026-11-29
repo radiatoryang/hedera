@@ -37,6 +37,7 @@ namespace Hedera
 
 	    public float branchingProbability = 0.25f;
 	    public float leafProbability = 0.5f;
+		public float leafOffset = 0.05f;
 		public float leafSunlightBonus = 1f;
 		public float branchOptimize = 0.5f;
 		public int branchSmooth = 2;
