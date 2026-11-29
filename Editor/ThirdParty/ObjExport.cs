@@ -89,6 +89,8 @@ namespace Hedera {
 							+ "\n#" + System.DateTime.Now.ToLongTimeString()
 							+ "\n#-------" 
 							+ "\n\n");
+			
+			List<Material> objectMaterials = new();
 
 			// process all gameobjects, even the children (see ProcessTransform() )
 			foreach ( var go in gameObjects ) {
@@ -97,12 +99,30 @@ namespace Hedera {
 				{
 					meshString.Append("g ").Append(t.name).Append("\n");
 				}
-				meshString.Append(ProcessTransform(t, makeSubmeshes));
+				var (processedMeshString, materials) = ProcessTransform(t, makeSubmeshes);
+				Debug.Log(materials);
+				objectMaterials.AddRange(materials);
+				meshString.Append(processedMeshString);
 			}
 			
 			WriteToFile(meshString.ToString(), fileName);
+			string modelPath = "Assets" + fileName.Substring( Application.dataPath.Length );
 			if ( fileName.StartsWith ( Application.dataPath ) ) {
-				AssetDatabase.ImportAsset( "Assets" + fileName.Substring( Application.dataPath.Length ) );
+				AssetDatabase.ImportAsset(modelPath);
+
+				Object[] allAssets = AssetDatabase.LoadAllAssetsAtPath(modelPath);
+				List<Object> subMaterialList = new();
+				foreach(var asset in allAssets){
+					if(AssetDatabase.IsSubAsset(asset) && asset is Material)
+						subMaterialList.Add(asset);
+				}
+				ModelImporter importer = AssetImporter.GetAtPath(modelPath) as ModelImporter;
+				for(int i = 0; i < subMaterialList.Count; i++){
+					if(objectMaterials[i] == null)
+						continue;
+					importer.AddRemap(new AssetImporter.SourceAssetIdentifier(subMaterialList[i]), objectMaterials[i]);
+				}
+				importer.SaveAndReimport();
 			}
 			
 			// end
@@ -111,7 +131,7 @@ namespace Hedera {
 			return fileName;
 		}
 		
-		static string ProcessTransform(Transform t, bool makeSubmeshes)
+		static (string, List<Material>) ProcessTransform(Transform t, bool makeSubmeshes)
 		{
 			StringBuilder meshString = new StringBuilder();
 			
@@ -125,17 +145,21 @@ namespace Hedera {
 			}
 			
 			MeshFilter mf = t.GetComponent<MeshFilter>();
+			List<Material> materials = new();
 			if (mf != null)
 			{
 				meshString.Append(ObjExport.MeshToString(mf, t));
+				materials.AddRange(t.GetComponent<Renderer>().sharedMaterials);
 			}
 			
 			for(int i = 0; i < t.childCount; i++)
 			{
-				meshString.Append(ProcessTransform(t.GetChild(i), makeSubmeshes));
+				var (proccessedMeshString, proccessedMaterials) = ProcessTransform(t.GetChild(i), makeSubmeshes);
+				meshString.Append(proccessedMeshString);
+				materials.AddRange(proccessedMaterials);
 			}
 			
-			return meshString.ToString();
+			return (meshString.ToString(), materials);
 		}
 		
 		static void WriteToFile(string s, string filename)
