@@ -8,8 +8,8 @@
     - randomize vertex colors for subtle color variation, auto-unwrap ivy UV2s for lightmapping
     - store ivy meshes directly in your project, or export to .OBJ (note: OBJ file format doesn't support vertex color nor UV2)
 - 25+ different ivy settings to tweak for your own presets! guide and user documentation is on the [Wiki](https://github.com/radiatoryang/hedera/wiki)
-- tested on Unity 5.6.7f1 and 2019.1.8 and 2021.2.0f1 (but probably works ok on other Unity versions too)
-- **no HDRP or URP shaders included** so you have to swap in your own, but everything else will still probably work OK
+- tested on Unity 5.6.7f1, 2019.1.8, 2021.2.0f1, 6000.3.14f1 and 6000.7.0b11(beta) (but probably works ok on other Unity versions too)
+- **HDRP is going to be deprecated so Only URP is supported** but you can swap the materials or you can even add HDRP pass to the Shader Graph, also everything else will still work OK!
 - [changelog](https://github.com/radiatoryang/hedera/blob/master/CHANGELOG.md)
 
 ### installation 
