@@ -12,6 +12,7 @@ namespace Hedera {
 		public bool showProfileFoldout;
 		public IvyProfileAsset profileAsset;
 		public Color debugColor = Color.yellow;
+		public float brushSurfaceOffset = 0.05f;
 
 
 		#endif
